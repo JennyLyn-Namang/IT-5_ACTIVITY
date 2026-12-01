@@ -10,15 +10,15 @@ orders = {}
 print("===== CANTEEN MENU =====")
 
 for item, price in menu.items():
-    print(item, "-", price)
+    print(f"{item} - {price}")
 
 number = int(input("\nEnter number of order attempts: "))
 
 for i in range(1, number + 1):
 
-    print("\nOrder", i)
+    print("\nOrder {i}")
 
-    item = input("Enter item name: ").title()
+    item = input("Enter item name: ").strip().title()
 
     if item not in menu:
         print("Item not available!")
@@ -30,9 +30,15 @@ for i in range(1, number + 1):
         print("Invalid quantity!")
         continue
 
-    orders[item] = quantity
+    orders[item] = orders.get(item, 0) + quantity
 
 print("\n===== ORDER SUMMARY =====")
 
 for item, quantity in orders.items():
+    subtotal = menu[item] * quantity
+   grand_total += subtotal
+   print(f"{item} x {quantity} = {subtotal}")
+
+print(f"\nTotal: {grand_total}")
+
     print(item, "x", quantity)
