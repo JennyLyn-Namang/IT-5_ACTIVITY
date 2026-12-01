@@ -40,7 +40,3 @@ for item, quantity in orders.items():
     subtotal = menu[item] * quantity
     grand_total += subtotal
     print(f"{item} x {quantity} = {subtotal}")
-
-print(f"\nTotal: {grand_total}")
-   print(f"{item} x {quantity} = {subtotal}")
-
