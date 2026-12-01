@@ -4,7 +4,6 @@ menu = {
     "Drink": 30,
     "Chicken": 120
 }
-
 orders = {}
 
 print("===== CANTEEN MENU =====")
@@ -40,3 +39,5 @@ for item, quantity in orders.items():
     subtotal = menu[item] * quantity
     grand_total += subtotal
     print(f"{item} x {quantity} = {subtotal}")
+
+ print(f"{item} x {quantity} = {subtotal}")
