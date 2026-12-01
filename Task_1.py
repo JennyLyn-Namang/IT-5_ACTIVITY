@@ -16,7 +16,7 @@ number = int(input("\nEnter number of order attempts: "))
 
 for i in range(1, number + 1):
 
-    print("\nOrder {i}")
+    print(f"\nOrder {i}")
 
     item = input("Enter item name: ").strip().title()
 
@@ -26,7 +26,7 @@ for i in range(1, number + 1):
 
     quantity = int(input("Enter quantity: "))
 
-    if quantity < 0:
+    if quantity <= 0:
         print("Invalid quantity!")
         continue
 
@@ -34,11 +34,13 @@ for i in range(1, number + 1):
 
 print("\n===== ORDER SUMMARY =====")
 
+grand_total = 0
+
 for item, quantity in orders.items():
     subtotal = menu[item] * quantity
-   grand_total += subtotal
-   print(f"{item} x {quantity} = {subtotal}")
+    grand_total += subtotal
+    print(f"{item} x {quantity} = {subtotal}")
 
 print(f"\nTotal: {grand_total}")
+   print(f"{item} x {quantity} = {subtotal}")
 
-    print(item, "x", quantity)
